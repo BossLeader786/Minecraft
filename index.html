@@ -10,7 +10,7 @@ async function refresh(){if(busy)return;busy=true;$('refresh').disabled=true;try
 $('refresh').addEventListener('click',refresh);$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(host);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy',1500)}catch(e){$('copy').textContent='Copy unavailable';}});refresh();setInterval(refresh,60000);
 
 
-const controlURL='https://entirely-weeks-headed-continued.trycloudflare.com';
+const controlURL='https://vanilla-cookies-care-desired.trycloudflare.com';
 let adminState=null,adminBusy=false;
 const dialog=$('adminDialog'),tokenInput=$('adminToken'),action=$('adminAction'),msg=$('adminMessage');
 async function control(path,method='GET'){const response=await fetch(controlURL+path,{method,headers:{Authorization:'Bearer '+tokenInput.value.trim()},cache:'no-store',signal:AbortSignal.timeout(15000)});if(response.status===401)throw Error('Invalid admin token');if(!response.ok)throw Error('Control API error '+response.status);return response.json();}
